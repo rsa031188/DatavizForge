@@ -71,7 +71,16 @@ The report includes a headline, an explicit list of transformations, and before/
 
 Use [`skills/SKILL.md`](skills/SKILL.md) as the entry point and follow its linked sub-skills. The skill files and user-facing messages are written in English.
 
-For **Claude Code**, create `.claude/skills/dataviz-forge/` in the project and copy the files inside this repository's `skills/` directory into it, keeping `SKILL.md` and the four linked Markdown files together. For **Manus**, import the `skills/` directory as an agent skill, or add the directory to the agent's available skill files and set `SKILL.md` as the entry point. In either case, keep the Python package installed in the execution environment (`pip install -e .`) so the skill can invoke the `dataviz-forge` CLI or Python API.
+For **Claude Code**, create `.claude/skills/dataviz-forge/` in the project and copy the files inside this repository's `skills/` directory into it, keeping `SKILL.md` and every linked specialist Markdown file together. For **Manus**, import the `skills/` directory as an agent skill, or add the directory to the agent's available skill files and set `SKILL.md` as the entry point. In either case, keep the Python package installed in the execution environment (`pip install -e .`) so the skill can invoke the `dataviz-forge` CLI or Python API.
+
+The skill suite is organized as one entry skill plus specialist guides:
+
+- **Ingestion:** source formats and worksheet selection
+- **Analysis:** KPI, metric, aggregation, comparison, and finding selection
+- **Profiling and treatment:** missing values, duplicates, outliers, and conservative normalization
+- **Visual and dashboard design:** hierarchy, chart selection, color, accessibility, and layout
+- **Dashboard generation:** standalone offline HTML and Chart.js output
+- **Spreadsheet reformatting:** safe workbook copies and workbook presentation
 
 ## Development and tests
 
