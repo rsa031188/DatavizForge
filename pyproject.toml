@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataviz-forge"
+version = "0.1.0"
+description = "Transform spreadsheets into offline dashboards and polished workbooks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "DataViz Forge contributors"}]
+dependencies = [
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+  "xlsxwriter>=3.1",
+  "jinja2>=3.1",
+  "click>=8.1",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+formats = ["xlrd>=2.0", "odfpy>=1.4", "pyarrow>=12"]
+gsheets = ["gspread>=6.0", "gspread-formatting>=1.2"]
+tabulator = ["tabulator-py>=1.0"]
+dev = ["pytest>=7.4", "ruff>=0.4", "build>=1.0"]
+
+[project.scripts]
+dataviz-forge = "dataviz_forge.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["dataviz_forge*"]
+
+[tool.setuptools.package-data]
+dataviz_forge = ["themes/*.json", "vendor/*.js", "vendor/*.md"]
+
+[tool.setuptools.data-files]
+"share/dataviz-forge/templates" = ["templates/dashboard.html.j2", "templates/dashboard.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
